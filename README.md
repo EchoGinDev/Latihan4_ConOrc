@@ -4,6 +4,7 @@ Repository untuk **Latihan 4 — Mata Kuliah Orkestrasi Container**: deployment 
 
 ## Struktur Repository
 
+- `DOKUMENTASI_KONFIGURASI.md` — Model arsitektur & dokumentasi konfigurasi lengkap dari awal sampai akhir beserta screenshot bukti.
 - `k8s/01-secret.yaml` — Kubernetes `Secret` (`crud-db-secret`) untuk kredensial database MySQL.
 - `k8s/02-mysql.yaml` — `PersistentVolumeClaim`, `Deployment` (`mysql:8.4`), dan `Service` (`ClusterIP` bernama `db`).
 - `k8s/03-app.yaml` — `Deployment` aplikasi web (`echogin1701/crud-php-sederhana:v3`, 2 replika) dan `Service` (`NodePort` port `30080`).
