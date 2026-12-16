@@ -1,0 +1,57 @@
+services:
+  app:
+    image: echogin1701/crud-php-sederhana:v1
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: crud_db
+      DB_USER: crud_user
+      DB_PASSWORD: ${DB_PASSWORD}
+      APP_VERSION: "1.0.0"
+    networks:
+      - app-network
+    deploy:
+      replicas: 3
+      placement:
+        max_replicas_per_node: 2
+      restart_policy:
+        condition: on-failure
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+        monitor: 15s
+        failure_action: rollback
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: crud_db
+      MYSQL_USER: crud_user
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      restart_policy:
+        condition: on-failure
+
+networks:
+  app-network:
+    driver: overlay
+
+volumes:
+  mysql_data:

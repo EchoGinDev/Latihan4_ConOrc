@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Checklist Keterpenuhan Target Tugas - Latihan 2 Docker Swarm</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 18mm 15mm;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #1e293b;
+            background: #fff;
+        }
+
+        .header {
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 16pt;
+            font-weight: bold;
+            color: #0f172a;
+            margin: 0 0 4px 0;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            font-size: 10pt;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .meta-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 9.5pt;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 140px auto;
+            row-gap: 5px;
+        }
+
+        .meta-label {
+            font-weight: bold;
+            color: #475569;
+        }
+
+        .score-banner {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .score-title {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #065f46;
+        }
+
+        .score-value {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #047857;
+        }
+
+        h2 {
+            font-size: 12pt;
+            color: #0f172a;
+            border-left: 4px solid #2563eb;
+            padding-left: 8px;
+            margin: 18px 0 10px 0;
+            text-transform: uppercase;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+            font-size: 9.5pt;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 10px;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #334155;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .status-ok {
+            background: #dcfce7;
+            color: #15803d;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 8.5pt;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .item-title {
+            font-weight: bold;
+            color: #0f172a;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .item-desc {
+            color: #475569;
+            font-size: 8.5pt;
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 8.5pt;
+            color: #94a3b8;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Lembar Evaluasi & Checklist Keterpenuhan Tugas</h1>
+        <p>Mata Kuliah Komputasi Awan (Cloud Computing) &bull; Tugas Latihan 2: Orkestrasi Kontainer</p>
+    </div>
+
+    <div class="meta-box">
+        <div class="meta-grid">
+            <div class="meta-label">Topik Praktikum</div>
+            <div>Deployment Aplikasi Web CRUD Multi-Node Menggunakan Docker Swarm di AWS EC2</div>
+            <div class="meta-label">Nama Aplikasi</div>
+            <div>Sistem Manajemen Operator Rhodes Island (Rhodes Island Operator Roster)</div>
+            <div class="meta-label">Teknologi Stack</div>
+            <div>PHP 8.3 Apache (Native), MySQL 8.4, HTML5, CSS Murni, Docker Swarm, AWS EC2</div>
+            <div class="meta-label">Docker Hub Repo</div>
+            <div><strong>echogin1701/crud-php-sederhana</strong> (Tags: v1, v2, v3)</div>
+            <div class="meta-label">Infrastruktur Cloud</div>
+            <div>AWS Academy Learner Lab &bull; 2 Node EC2: swarm-manager (Leader) & swarm-worker (Ready)</div>
+        </div>
+    </div>
+
+    <div class="score-banner">
+        <div class="score-title">STATUS AKHIR EVALUASI TARGET TUGAS:</div>
+        <div class="score-value">TERPENUHI 100% (SKOR 10 / 10)</div>
+    </div>
+
+    <h2>1. Kebutuhan Aplikasi (Bobot: 3 Poin)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 35%;">Parameter Penilaian</th>
+                <th style="width: 50%;">Bukti Implementasi Teknis</th>
+                <th style="width: 15%; text-align: center;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <span class="item-title">Aplikasi Web Mandiri</span>
+                    <span class="item-desc">Aplikasi berbasis web buatan sendiri, bukan CMS instan.</span>
+                </td>
+                <td>Aplikasi Rhodes Island Operator Roster dikembangkan mandiri di direktori <code>app/index.php</code>.</td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="item-title">Bahasa & Framework Bebas</span>
+                    <span class="item-desc">Kebebasan pemilihan stack teknologi.</span>
+                </td>
+                <td>Menggunakan PHP 8.3 Native, terstruktur, ringan, dan CSS murni tanpa framework pihak ketiga.</td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="item-title">Backend Database Relasional</span>
+                    <span class="item-desc">Tersambung ke sistem manajemen basis data.</span>
+                </td>
+                <td>Database MySQL 8.4 terhubung via MySQLi dengan pembuatan tabel otomatis (<code>CREATE TABLE IF NOT EXISTS</code>).</td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="item-title">Operasi CRUD Dasar Lengkap</span>
+                    <span class="item-desc">Mendukung Create, Read, Update, Delete.</span>
+                </td>
+                <td>
+                    &bull; <strong>Create:</strong> Form perekrutan operator baru.<br>
+                    &bull; <strong>Read:</strong> Tabel roster daftar seluruh operator.<br>
+                    &bull; <strong>Update:</strong> Edit data & promosi operator (Elite 0/1/2).<br>
+                    &bull; <strong>Delete:</strong> Menghapus baris operator dari sistem.
+                </td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="item-title">Containerized Application</span>
+                    <span class="item-desc">Aplikasi dikemas dalam bentuk Docker Image.</span>
+                </td>
+                <td>Dibangun melalui <code>Dockerfile</code> berbasis <code>php:8.3-apache</code> dan ekstensi MySQLi terintegrasi.</td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. Ketentuan Docker Image (Bobot: 2 Poin)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 35%;">Parameter Penilaian</th>
+                <th style="width: 50%;">Bukti Implementasi Teknis</th>
+                <th style="width: 15%; text-align: center;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <span class="item-title">Best Practice Industri</span>
+                    <span class="item-desc">Standar keamanan dan efisiensi image.</span>
+                </td>
+                <td>
+                    &bull; Berkas <code>.dockerignore</code> menyaring file sensitif (<code>.env</code>, <code>.git</code>).<br>
+                    &bull; Kredensial database dioper melalui Environment Variables.<br>
+                    &bull; SQL Injection protection menggunakan Prepared Statements.<br>
+                    &bull; Error handling timeout database menghasilkan HTTP 503 yang aman.
+                </td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="item-title">Repository Docker Hub Publik</span>
+                    <span class="item-desc">Image diunggah ke registry publik.</span>
+                </td>
+                <td>Tersedia di Docker Hub publik: <code>echogin1701/crud-php-sederhana</code> (tag: v1, v2, v3).</td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="item-title">Bukan Image Aplikasi Lain</span>
+                    <span class="item-desc">Dilarang menggunakan image CMS seperti WordPress.</span>
+                </td>
+                <td>Murni dibangun dari kode sumber aplikasi PHP sendiri, bukan menggunakan aplikasi instan pihak ketiga.</td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="item-title">Base Image Resmi Dasar</span>
+                    <span class="item-desc">Hanya web server, DB, dan runtime framework.</span>
+                </td>
+                <td>Aplikasi berbasis <code>php:8.3-apache</code> dan database berbasis image resmi <code>mysql:8.4</code>.</td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Ketentuan Docker Swarm (Bobot: 4 Poin)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 35%;">Parameter Penilaian</th>
+                <th style="width: 50%;">Bukti Implementasi Teknis</th>
+                <th style="width: 15%; text-align: center;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <span class="item-title">Minimal 2 Service</span>
+                    <span class="item-desc">Service application dan database.</span>
+                </td>
+                <td>Manifes <code>stack.yml</code> mendefinisikan 2 service aktif: <code>crud_app</code> dan <code>crud_db</code>.</td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="item-title">Overlay Network</span>
+                    <span class="item-desc">Jaringan multi-host antar kontainer.</span>
+                </td>
+                <td>Driver overlay terpasang pada <code>app-network</code> (enkapsulasi VXLAN pada port UDP 4789).</td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="item-title">Named Volume untuk Penyimpanan</span>
+                    <span class="item-desc">Penyimpanan persisten database.</span>
+                </td>
+                <td>Named volume <code>mysql_data</code> dipasang di <code>/var/lib/mysql</code> pada service <code>db</code>.</td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="item-title">Minimal 3 Replica & 2 Node</span>
+                    <span class="item-desc">High-availability & distribusi beban.</span>
+                </td>
+                <td>
+                    &bull; <strong>2 Node Aktif:</strong> Manager (Leader) dan Worker (Ready) di AWS EC2.<br>
+                    &bull; <strong>3 Replika:</strong> Dikonfigurasi <code>replicas: 3</code> dan <code>max_replicas_per_node: 2</code>, terbukti tersebar 2 di Manager dan 1 di Worker.
+                </td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="item-title">Restart Policy</span>
+                    <span class="item-desc">Penanganan kegagalan kontainer otomatis.</span>
+                </td>
+                <td>Parameter <code>restart_policy.condition: on-failure</code> aktif pada kedua service.</td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="item-title">Skema Rolling Updates</span>
+                    <span class="item-desc">Konfigurasi pembaruan bertahap.</span>
+                </td>
+                <td>Terkonfigurasi dengan: <code>parallelism: 1</code>, <code>delay: 10s</code>, <code>order: start-first</code>, <code>monitor: 15s</code>, dan <code>failure_action: rollback</code>.</td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Demonstrasi Rolling Update (Bobot: 1 Poin)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 35%;">Parameter Penilaian</th>
+                <th style="width: 50%;">Bukti Implementasi Teknis</th>
+                <th style="width: 15%; text-align: center;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <span class="item-title">Demonstrasi Rolling Update</span>
+                    <span class="item-desc">Pembaruan versi tanpa mematikan layanan (Zero Downtime).</span>
+                </td>
+                <td>
+                    Telah berhasil diuji dan didokumentasikan di terminal EC2 Manager:<br>
+                    &bull; Perintah <code>docker service update --image ...:v2 crud_app</code> menaikkan kontainer baru terlebih dahulu.<br>
+                    &bull; Kontainer lama dimatikan satu per satu setelah kontainer baru berstatus Running.<br>
+                    &bull; Website diakses terus menerus tanpa error 502/downtime, data database tetap persisten.
+                </td>
+                <td style="text-align: center;"><span class="status-ok">TERPENUHI</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer">
+        Dokumen dicetak secara otomatis dari rekapitulasi audit proyek &bull; Kluster Docker Swarm AWS EC2 &bull; 2026
+    </div>
+
+</body>
+</html>
+

@@ -1,0 +1,3 @@
+Anda diminta untuk membuat deployment aplikasi web sederhana (berbasis docker image yang diupload pada docker hub masing-masing) pada platform k8s (minikube) yang berjalan secara otomatis dari proses pembuatan EC2 sampai deployment dan pengajuan sertifikat HTTPS.
+
+File YAML harus disimpan pada repository github

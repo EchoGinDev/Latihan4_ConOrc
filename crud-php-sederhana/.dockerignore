@@ -1,0 +1,8 @@
+.git
+.gitignore
+.env
+.env.*
+*.log
+*.pdf
+*.yml
+README*
