@@ -1,0 +1,41 @@
+[ec2-user@ip-172-31-16-157 ~]$ kubectl get pods,svc,deployments
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/crud-app-7c85d5ff87-j5vw2   1/1     Running   0          2m52s
+pod/crud-app-7c85d5ff87-xbcl8   1/1     Running   0          2m52s
+pod/mysql-55f784bd9f-p6rv9      1/1     Running   0          2m52s
+
+NAME                       TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/crud-app-service   NodePort    10.106.53.102    <none>        80:30080/TCP   2m55s
+service/db                 ClusterIP   10.105.110.162   <none>        3306/TCP       2m55s
+service/kubernetes         ClusterIP   10.96.0.1        <none>        443/TCP        3m
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/crud-app   2/2     2            2           2m55s
+deployment.apps/mysql      1/1     1            1           2m55s
+[ec2-user@ip-172-31-16-157 ~]$ minikube status
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+[ec2-user@ip-172-31-16-157 ~]$ sudo certbot certificates
+/opt/certbot/lib64/python3.9/site-packages/acme/crypto_util.py:275: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  dsa.DSAPrivateKey,
+/opt/certbot/lib64/python3.9/site-packages/certbot/crypto_util.py:26: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Python 3.9 support will be dropped in the next planned release of Certbot - please upgrade your Python version.
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Found the following certs:
+  Certificate Name: 3-88-47-93.sslip.io
+    Serial Number: 6d39ae7485dd17bc49b3940d1d0f56564a9
+    Key Type: ECDSA
+    Domains: 3-88-47-93.sslip.io
+    Expiry Date: 2027-03-16 08:18:51+00:00 (VALID: 89 days)
+    Certificate Path: /etc/letsencrypt/live/3-88-47-93.sslip.io/fullchain.pem
+    Private Key Path: /etc/letsencrypt/live/3-88-47-93.sslip.io/privkey.pem
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+[ec2-user@ip-172-31-16-157 ~]$ 
