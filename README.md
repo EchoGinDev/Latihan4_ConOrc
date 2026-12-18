@@ -13,7 +13,13 @@ Repository untuk **Latihan 4 — Mata Kuliah Orkestrasi Container**: deployment 
 - [`user-data.sh`](./user-data.sh) — Script EC2 User Data (Amazon Linux 2023) untuk otomatisasi instalasi Docker, Minikube (port forwarding langsung `80:80,443:443`), `kubectl`, `ingress`, `cert-manager`, penarikan `01-secret.yaml` dari S3 Private, `git clone` & `kubectl apply`, serta pendaftaran `systemd` `minikube.service`.
 - [`.gitignore`](./.gitignore) — Memblokir `k8s/*secret*.yaml`, `k8s/*secret*.yml`, `s3-upload/`, dan `*.pem` agar tidak ikut ter-commit ke GitHub.
 - [`crud-php-sederhana/`](./crud-php-sederhana) — Source code aplikasi web PHP CRUD (*Rhodes Island — Personnel Management System*) dan `Dockerfile`.
-- [`docs/`](./docs) — Dokumentasi, materi presentasi, soal, log verifikasi, dan screenshot.
+- [`docs/`](./docs) — Dokumentasi, materi presentasi, soal, log verifikasi, dan screenshot:
+  - [`docs/ALUR_KERJA_PROJECT.md`](./docs/ALUR_KERJA_PROJECT.md) & [`docs/ALUR_KERJA_PROJECT.pdf`](./docs/ALUR_KERJA_PROJECT.pdf) — Penjelasan runtut alur cara kerja arsitektur final lengkap dengan diagram.
+  - [`docs/DOKUMENTASI_KONFIGURASI.md`](./docs/DOKUMENTASI_KONFIGURASI.md) — Model arsitektur & dokumentasi konfigurasi lengkap beserta screenshot bukti.
+  - [`docs/Panduan_Presentasi_Latihan4_K8s_HTTPS.pdf`](./docs/Panduan_Presentasi_Latihan4_K8s_HTTPS.pdf) — Panduan belajar & presentasi lengkap dengan Q&A dosen.
+  - [`docs/soal_latihan4.txt`](./docs/soal_latihan4.txt) — Teks soal Latihan 4.
+  - [`docs/log_verifikasi_k8s_ssl_2026-12-16.txt`](./docs/log_verifikasi_k8s_ssl_2026-12-16.txt) — Catatan log verifikasi awal.
+  - [`docs/screenshots/`](./docs/screenshots) — Kumpulan 13 screenshot bukti pengerjaan (`01_` s.d. `13_`).
 
 ## Konfigurasi AWS (Learner Lab)
 
