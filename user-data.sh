@@ -89,4 +89,27 @@ sleep 5
 # [9] Ajukan sertifikat HTTPS otomatis dari Let's Encrypt & aktifkan redirect HTTP -> HTTPS
 certbot --nginx -d "${DOMAIN}" --non-interactive --agree-tos -m "${EMAIL_CERTBOT}" --redirect
 
+# [10] Daftarkan systemd service agar Minikube otomatis menyala setiap EC2 reboot/start ulang
+cat <<'EOF' > /etc/systemd/system/minikube.service
+[Unit]
+Description=Auto-start Minikube cluster on boot
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=ec2-user
+Environment="HOME=/home/ec2-user"
+Environment="PATH=/usr/local/bin:/usr/bin:/bin"
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/minikube start
+ExecStop=/usr/local/bin/minikube stop
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+systemctl daemon-reload
+systemctl enable minikube.service
+
 echo "SELESAI! Akses aplikasi di: https://${DOMAIN}"

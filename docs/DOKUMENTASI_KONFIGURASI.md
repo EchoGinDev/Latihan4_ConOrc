@@ -46,9 +46,9 @@ Aplikasi web dibangun dari source code pada folder `crud-php-sederhana/` (`php:8
 - **Port aplikasi:** `80` (Apache)
 - **Ketergantungan database:** MySQL 8.4 (`DB_HOST=db`, `DB_NAME=crud_db`, `DB_USER=crud_user`, `DB_PASSWORD` dari Kubernetes `Secret`).
 
-![Repository Docker Hub](./dokumentasi_screenshot/dokumentasi_screenshot_dockerhub.png)
+![Repository Docker Hub](./screenshots/01_dockerhub_repository.png)
 
-![Daftar Tag Image Docker Hub](./dokumentasi_screenshot/dokumentasi_screenshot_dockerhub2.png)
+![Daftar Tag Image Docker Hub](./screenshots/02_dockerhub_image_tags.png)
 
 ---
 
@@ -68,7 +68,7 @@ Seluruh file YAML Kubernetes disimpan di repository GitHub Public **`EchoGinDev/
 
 Instance dijalankan melalui **AWS Academy Learner Lab** (region `us-east-1` / N. Virginia) dengan preset yang hemat resource namun cukup untuk menjalankan Minikube + MySQL 8.4 + PHP tanpa kendala memori.
 
-![AWS Academy Learner Lab](./dokumentasi_screenshot/AWS%20Academy%20Learner%20Lab.png)
+![AWS Academy Learner Lab](./screenshots/03_aws_academy_learner_lab.png)
 
 ### Spesifikasi EC2 Instance
 
@@ -84,13 +84,13 @@ Instance dijalankan melalui **AWS Academy Learner Lab** (region `us-east-1` / N.
 | **Auto-assign Public IP** | `Enable` (`3.88.47.93`) | Wajib untuk domain `sslip.io` & validasi Let's Encrypt |
 | **Security Group** | `latihan4-k8s-web-sg` | Inbound: SSH (`22`), HTTP (`80`), HTTPS (`443`) |
 
-![Status EC2 Instance Running](./dokumentasi_screenshot/Screenshot_178.png)
+![Status EC2 Instance Running](./screenshots/04_ec2_instance_running.png)
 
 ---
 
 ## 5. Tahap 4 — Otomatisasi Penuh via EC2 User Data (`user-data.sh`)
 
-Saat EC2 pertama kali menyala, `cloud-init` mengeksekusi script [`user-data.sh`](./user-data.sh) secara otomatis tanpa intervensi manual dengan tahapan:
+Saat EC2 pertama kali menyala, `cloud-init` mengeksekusi script [`user-data.sh`](../user-data.sh) secara otomatis tanpa intervensi manual dengan tahapan:
 
 1. **Swap 1 GiB:** Menambahkan `/swapfile` sebagai pengaman RAM pada `t3.medium`.
 2. **Instalasi Paket Dasar:** `dnf update -y --security` lalu install `docker`, `git`, `nginx`, `python3`, `augeas-libs`, dan bersihkan cache (`dnf clean all`).
@@ -103,7 +103,7 @@ Saat EC2 pertama kali menyala, `cloud-init` mengeksekusi script [`user-data.sh`]
 
 ### Bukti Log Otomatisasi Berhasil (`tail -f /var/log/latihan4-setup.log`)
 
-![Log Otomatisasi Berhasil di EC2 Instance Connect](./dokumentasi_screenshot/Screenshot_119.png)
+![Log Otomatisasi Berhasil di EC2 Instance Connect](./screenshots/05_ec2_userdata_log_https_sukses.png)
 
 ---
 
@@ -121,7 +121,7 @@ Pengujian dilakukan langsung dari terminal EC2 (`ec2-user@ip-172-31-16-157`):
   - **Key Type:** `ECDSA`
   - **Status:** `VALID: 89 days` (hingga `2027-03-16`)
 
-![Verifikasi Kubernetes, Minikube, dan Certbot](./dokumentasi_screenshot/Output%20terminal.png)
+![Verifikasi Kubernetes, Minikube, dan Certbot](./screenshots/06_verifikasi_k8s_minikube_certbot.png)
 
 ---
 
@@ -129,4 +129,24 @@ Pengujian dilakukan langsung dari terminal EC2 (`ec2-user@ip-172-31-16-157`):
 
 Aplikasi dapat diakses secara publik melalui **HTTPS** di `https://3-88-47-93.sslip.io/index.php` dengan sertifikat SSL valid dari **Let's Encrypt** dan seluruh fitur CRUD (*Tambah, Edit, Hapus* operator) terhubung normal ke database MySQL di dalam cluster Kubernetes.
 
-![Tampilan Aplikasi Web CRUD via HTTPS](./dokumentasi_screenshot/hasil_web_https.png)
+![Tampilan Aplikasi Web CRUD via HTTPS](./screenshots/07_aplikasi_web_crud_https.png)
+
+---
+
+## 8. Konfigurasi Elastic IP (IP Publik Statis)
+
+Agar alamat IP publik EC2 tidak berubah ketika instance di-**Stop** dan di-**Start** kembali untuk keperluan presentasi, dipasang **Elastic IP** (`34.236.246.17`) pada instance `i-0a9d8eed485dc2689` sehingga domain HTTPS statis menjadi **`https://34-236-246-17.sslip.io`**:
+
+- **Alokasi & Asosiasi Elastic IP:** `34.236.246.17` (`eipalloc-017cf58ef34c8ac45` / `eipassoc-02a2579a8d73d01d1`) terhubung ke instance `i-0a9d8eed485dc2689`.
+- **Restart Minikube:** Setelah instance dinyalakan ulang, `minikube start` menghidupkan kembali cluster beserta pod `crud-app` dan `mysql`.
+- **Verifikasi Image & Sertifikat SSL:** `kubectl describe deployment crud-app | grep Image` mengonfirmasi image `echogin1701/crud-php-sederhana:v3`, dan `sudo certbot certificates` menampilkan sertifikat `34-236-246-17.sslip.io` (`ECDSA`, `VALID: 89 days` hingga `2027-03-17`).
+
+![Alokasi dan Asosiasi Elastic IP](./screenshots/08_elastic_ip_associated.png)
+
+![Restart Minikube dan Status Pods](./screenshots/09_minikube_restart_dan_pods.png)
+
+![Verifikasi Minikube, Image Docker Hub, dan SSL Elastic IP](./screenshots/10_verifikasi_elastic_ip_dan_ssl.png)
+
+![Detail EC2 Instance dengan Elastic IP](./screenshots/11_ec2_detail_elastic_ip.png)
+
+![Aplikasi Web CRUD via HTTPS Elastic IP](./screenshots/12_aplikasi_web_https_elastic_ip.png)

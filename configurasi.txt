@@ -1,0 +1,72 @@
+Ini **langkah persiapan besok (khusus yang sudah pakai Elastic IP)** — singkat, rapi, tinggal ikuti urutannya:
+
+---
+
+### 1. 15 Menit Sebelum Giliran Maju
+1. **Nyalakan Lab:** Buka **AWS Academy Learner Lab** → klik **Start Lab** → tunggu bulatan `AWS` jadi **hijau** → klik **AWS** untuk masuk ke Console (pastikan region **`us-east-1`**).
+2. **Nyalakan EC2:** Buka **EC2 → Instances** → centang **`ec2-latihan4-minikube-crud`** → klik **Instance state → Start instance** (tunggu sampai **Running**).
+3. **Nyalakan Minikube:** Klik **Connect → EC2 Instance Connect → Connect**, lalu ketik:
+   ```bash
+   minikube start
+   ```
+   Tunggu ~1 menit sampai selesai, lalu cek apakah semua pod sudah `Running`:
+   ```bash
+   kubectl get pods
+   ```
+   *(Pastikan 2 pod `crud-app` dan 1 pod `mysql` berstatus `Running` `1/1`.)*
+4. **Tes Link HTTPS:** Buka bookmark **`https://<ELASTIC-IP-kamu>.sslip.io`** di browser dan pastikan aplikasi **Rhodes Island** langsung terbuka tanpa error *(kalau sempat `502 Bad Gateway`, tunggu 15 detik lalu refresh)*.
+
+---
+
+### 2. Susun 5 Tab Browser Sebelum Share Screen
+1. **PDF Presentasi:** [Panduan_Presentasi_Latihan4_K8s_HTTPS.pdf](file:///g:/CloudComputing/Latihan4_ConOrc/Panduan_Presentasi_Latihan4_K8s_HTTPS.pdf)
+2. **GitHub Repo:** `https://github.com/EchoGinDev/Latihan4_ConOrc` (siap tunjukkan `k8s/` & `user-data.sh`)
+3. **Docker Hub:** `https://hub.docker.com/r/echogin1701/crud-php-sederhana` (siap tunjukkan tag `v3`)
+4. **Terminal EC2 Instance Connect** (sudah login!)
+5. **Aplikasi Web Live HTTPS:** `https://<ELASTIC-IP-kamu>.sslip.io`
+
+---
+
+### 3. Perintah Demo Live di Depan Dosen
+Saat giliran demo di terminal, jalankan 4 perintah ini:
+```bash
+minikube status
+kubectl get pods,svc,deployments
+kubectl describe deployment crud-app | grep Image
+sudo certbot certificates
+```
+Lalu pindah ke tab **Aplikasi Web Live**:
+- Klik ikon **gembok / site info** → tunjukkan sertifikat valid **Let's Encrypt**.
+- Tes singkat **Tambah → Edit → Hapus** 1 operator.
+
+---
+
+### 4. Setelah Presentasi Selesai (Wajib!)
+1. **EC2 → Instances** → centang instance → **Instance state → Stop instance** *(atau **Terminate** jika tugas sudah selesai dinilai)*.
+2. **EC2 → Elastic IPs** → centang Elastic IP → **Actions → Disassociate** → **Actions → Release Elastic IP address** *(supaya tidak terus memotong kredit lab)*.
+3. **AWS Academy Learner Lab** → klik **End Lab**.
+
+*(Backup: kalau jaringan kampus lambat, pakai hotspot HP dan presentasikan pakai PDF yang sudah berisi 7 screenshot lengkap.)*
+
+Good luck besok!
+
+
+
+
+
+
+minikube status
+kubectl get pods,svc,deployments
+kubectl describe deployment crud-app | grep Image
+sudo certbot certificates
+
+
+
+
+
+
+
+
+
+
+
