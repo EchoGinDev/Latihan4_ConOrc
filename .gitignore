@@ -1,0 +1,5 @@
+# Jangan pernah commit file Kubernetes Secret atau SSH key ke GitHub
+k8s/*secret*.yaml
+k8s/*secret*.yml
+s3-upload/
+*.pem
