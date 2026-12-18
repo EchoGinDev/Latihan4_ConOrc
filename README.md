@@ -39,6 +39,7 @@ Repository untuk **Latihan 4 — Mata Kuliah Orkestrasi Container**: deployment 
 5. Menunggu seluruh pod `mysql` dan `crud-app` berstatus `Ready`.
 6. Mengambil Public IPv4 EC2 secara otomatis untuk membentuk domain `<IP-dengan-strip>.sslip.io` dan mengatur **Nginx** sebagai reverse proxy ke `http://<MINIKUBE_IP>:30080`.
 7. Mengajukan sertifikat **HTTPS Let's Encrypt** secara otomatis dan mengaktifkan redirect HTTP → HTTPS via `certbot --nginx`.
+8. Mendaftarkan dan mengaktifkan `systemd` service `/etc/systemd/system/minikube.service` agar **Minikube otomatis menyala** setiap kali EC2 di-reboot atau di-Stop/Start ulang tanpa perlu SSH manual.
 
 ## Verifikasi
 

@@ -25,7 +25,8 @@ flowchart TD
     G --> H["[7] Tunggu rollout status deployment/mysql & deployment/crud-app Ready"]
     H --> I["[8] Ambil IP Publik via IMDSv2 -> bentuk domain <IP>.sslip.io & set Nginx proxy ke MinikubeIP:30080"]
     I --> J["[9] Certbot ajukan sertifikat SSL Let's Encrypt (ACME HTTP-01) + redirect HTTPS"]
-    J --> K["Aplikasi Live & Terenkripsi di https://<IP-dengan-strip>.sslip.io"]
+    J --> K["[10] Register & enable systemd minikube.service (autostart saat boot/Start EC2)"]
+    K --> L["Aplikasi Live & Terenkripsi di https://<IP-dengan-strip>.sslip.io"]
 ```
 
 ### Penjelasan Tiap Fase
@@ -33,7 +34,8 @@ flowchart TD
 2. **Pembentukan Cluster Minikube:** Minikube dijalankan sebagai `ec2-user` memakai driver Docker dengan alokasi terukur (`2 vCPU`, `2.2 GB RAM`, `10 GB disk`).
 3. **GitOps Sederhana & Pull Image:** EC2 melakukan `git clone` ke repo GitHub Public lalu menjalankan `kubectl apply -f k8s/`. Kubernetes otomatis mengunduh image `echogin1701/crud-php-sederhana:v3` dan `mysql:8.4` dari Docker Hub.
 4. **Reverse Proxy & HTTPS Otomatis:** Setelah seluruh pod berstatus `Ready`, script mengambil IP Publik EC2 lewat IMDSv2, membentuk domain gratis `sslip.io`, mengonfigurasi Nginx menuju `MinikubeIP:30080`, dan menjalankan `certbot --nginx` secara non-interaktif.
-5. **Monitoring:** Seluruh proses tercatat rapi di `/var/log/latihan4-setup.log` sehingga mudah dipantau lewat `tail -f`.
+5. **Auto-Start Setelah Reboot (`systemd`):** Mendaftarkan `/etc/systemd/system/minikube.service` (`systemctl enable`) agar Minikube otomatis menyala setiap kali EC2 di-reboot atau di-Stop/Start ulang.
+6. **Monitoring:** Seluruh proses tercatat rapi di `/var/log/latihan4-setup.log` sehingga mudah dipantau lewat `tail -f`.
 
 ---
 
@@ -101,7 +103,7 @@ sequenceDiagram
 Untuk menghemat kredit AWS Academy Learner Lab saat menunggu jadwal presentasi, EC2 dapat dimatikan (**Stop instance**, bukan Terminate) dan dinyalakan kembali kapan saja:
 
 1. **Mengapa IP tidak berubah?** Karena **Elastic IP (`34.236.246.17`)** terasosiasi ke instance `i-0a9d8eed485dc2689`, maka IP publik dan sertifikat HTTPS untuk `34-236-246-17.sslip.io` tetap valid setelah EC2 dinyalakan ulang.
-2. **Menghidupkan kembali cluster:** Saat EC2 baru saja di-**Start**, container Docker dan Minikube berada dalam kondisi berhenti, sehingga cukup menjalankan satu perintah `minikube start` di EC2 Instance Connect.
+2. **Menghidupkan kembali cluster secara otomatis:** Dengan **`minikube.service` (`systemd`)** yang sudah diaktifkan (`enabled`), saat EC2 di-**Start** ulang, `systemd` otomatis menjalankan `docker.service` → `minikube start` → seluruh pod & `nginx.service` dalam **1–2 menit tanpa perlu SSH manual**.
 3. **Data tetap aman:** Karena MySQL menggunakan `mysql-pvc` (`1Gi`), seluruh data operator (`ACE`, `FUZE`, `Blitz`) tetap tersimpan utuh begitu pod kembali `Running`.
 4. **Setelah selesai demo:** Matikan/hapus instance EC2, **Disassociate & Release Elastic IP** agar tidak memakan biaya kredit, lalu klik **End Lab**.
 

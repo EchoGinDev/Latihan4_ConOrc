@@ -100,6 +100,7 @@ Saat EC2 pertama kali menyala, `cloud-init` mengeksekusi script [`user-data.sh`]
 6. **Deploy dari GitHub:** `git clone --depth 1` repo `EchoGinDev/Latihan4_ConOrc` lalu `kubectl apply -f k8s/` dan menunggu `rollout status` untuk `mysql` dan `crud-app`.
 7. **Nginx Reverse Proxy + Domain Otomatis:** Mengambil Public IPv4 EC2 via IMDSv2 (`3.88.47.93`) untuk membentuk domain `3-88-47-93.sslip.io`, lalu mem-proxy traffic ke `http://<MINIKUBE_IP>:30080`.
 8. **Sertifikat HTTPS Otomatis:** Menjalankan `certbot --nginx -d 3-88-47-93.sslip.io --non-interactive --agree-tos -m andriano.kurniawan@ti.ukdw.ac.id --redirect`.
+9. **Auto-Start Minikube (`systemd`):** Mendaftarkan dan mengaktifkan `/etc/systemd/system/minikube.service` agar Minikube otomatis menyala setelah `docker.service` setiap kali EC2 di-reboot atau di-Stop/Start ulang.
 
 ### Bukti Log Otomatisasi Berhasil (`tail -f /var/log/latihan4-setup.log`)
 
@@ -138,7 +139,7 @@ Aplikasi dapat diakses secara publik melalui **HTTPS** di `https://3-88-47-93.ss
 Agar alamat IP publik EC2 tidak berubah ketika instance di-**Stop** dan di-**Start** kembali untuk keperluan presentasi, dipasang **Elastic IP** (`34.236.246.17`) pada instance `i-0a9d8eed485dc2689` sehingga domain HTTPS statis menjadi **`https://34-236-246-17.sslip.io`**:
 
 - **Alokasi & Asosiasi Elastic IP:** `34.236.246.17` (`eipalloc-017cf58ef34c8ac45` / `eipassoc-02a2579a8d73d01d1`) terhubung ke instance `i-0a9d8eed485dc2689`.
-- **Restart Minikube:** Setelah instance dinyalakan ulang, `minikube start` menghidupkan kembali cluster beserta pod `crud-app` dan `mysql`.
+- **Restart Minikube & Auto-Start:** Pada pengujian awal, `minikube start` menghidupkan kembali cluster beserta pod `crud-app` dan `mysql`. Setelah **`minikube.service` (`systemd`)** diaktifkan, mulai sekarang saat EC2 di-Stop/Start ulang kamu **tidak perlu lagi menjalankan `minikube start` manual via SSH**—cukup klik *Start instance* dan tunggu 1–2 menit.
 - **Verifikasi Image & Sertifikat SSL:** `kubectl describe deployment crud-app | grep Image` mengonfirmasi image `echogin1701/crud-php-sederhana:v3`, dan `sudo certbot certificates` menampilkan sertifikat `34-236-246-17.sslip.io` (`ECDSA`, `VALID: 89 days` hingga `2027-03-17`).
 
 ![Alokasi dan Asosiasi Elastic IP](./screenshots/08_elastic_ip_associated.png)
