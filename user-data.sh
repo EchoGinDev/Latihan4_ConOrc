@@ -17,7 +17,7 @@ if [ ! -f /swapfile ]; then
   echo '/swapfile none swap sw 0 0' >> /etc/fstab
 fi
 
-# [2] Update keamanan & install paket minimal (TANPA Nginx & TANPA Certbot di host EC2!)
+# [2] Update keamanan & install paket minimal
 dnf update -y --security
 dnf install -y docker git awscli
 dnf clean all
